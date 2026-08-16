@@ -1,0 +1,2 @@
+import { Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
+export function buildRewardCard(texture: Texture): Container { const card = new Container({ label: 'reward-card' }); const background = new Graphics().roundRect(0, 0, 280, 150, 18).fill({ color: '#17243d' }); const icon = new Sprite(texture); icon.anchor.set(0.5); icon.position.set(70, 75); const label = new Text({ text: 'REWARD', style: { fill: '#ffffff' } }); label.position.set(130, 62); card.addChild(background, icon, label); return card; }

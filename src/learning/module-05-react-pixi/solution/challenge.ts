@@ -1,0 +1,2 @@
+export type RewardRevealCommands = { reveal(prizeId: string): Promise<void>; reset(): void; destroy(): void };
+export function createRewardReveal(runAnimation: (prizeId: string) => Promise<void>, cleanup: () => void): RewardRevealCommands { let destroyed = false; return { reveal: async (id) => { if (!destroyed) await runAnimation(id); }, reset: () => undefined, destroy: () => { destroyed = true; cleanup(); } }; }

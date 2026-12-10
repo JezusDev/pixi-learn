@@ -3,6 +3,8 @@ import { Application, Container, Graphics, Text, type Sprite, type Texture } fro
 export async function lesson21CreateApplication(host: HTMLElement): Promise<Application> {
   const app = new Application();
   // TODO 2.1: await app.init(), затем добавьте app.canvas в host. Учтите teardown race в React-версии.
+  await app.init();
+
   void host;
   return app;
 }

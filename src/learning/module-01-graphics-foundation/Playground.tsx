@@ -9,9 +9,10 @@ type FrameStats = {
   elapsed: number;
   x: number;
   timestamp: number;
+  velocity: number;
 };
 
-const INITIAL_STATS: FrameStats = { fps: 0, deltaMS: 0, elapsed: 0, x: 40, timestamp: 0 };
+const INITIAL_STATS: FrameStats = { fps: 0, deltaMS: 0, elapsed: 0, x: 40, timestamp: 0, velocity: 180 };
 
 function prepareCanvas(canvas: HTMLCanvasElement) {
   const dpr = Math.min(window.devicePixelRatio, 2);
@@ -57,7 +58,7 @@ export function GraphicsFoundationPlayground({ lessonId, mode }: PlaygroundProps
     let frames = 0;
     let fps = 0;
     let x = 40;
-    const velocity = 180;
+    let velocity = 180;
 
     const renderShapes = () => {
       drawBackground(context, width, height);
@@ -117,7 +118,7 @@ export function GraphicsFoundationPlayground({ lessonId, mode }: PlaygroundProps
       } else if (lessonId === '1.3') {
         lesson13FrameDependent(model); x = model.x;
       } else if (lessonId === '1.4') {
-        lesson14TimeBased(model, deltaMS); x = model.x;
+        lesson14TimeBased(model, deltaMS); x = model.x; velocity = model.velocity;
       } else if (lessonId === '1.5') {
         lesson15Update(model, deltaMS / 1000); x = model.x;
       }
@@ -136,7 +137,7 @@ export function GraphicsFoundationPlayground({ lessonId, mode }: PlaygroundProps
 
       if (timestamp - lastDebugReport >= 100) {
         lastDebugReport = timestamp;
-        setStats({ fps, deltaMS, elapsed, x, timestamp });
+        setStats({ fps, deltaMS, elapsed, x, timestamp, velocity });
       }
     };
 
@@ -151,7 +152,7 @@ export function GraphicsFoundationPlayground({ lessonId, mode }: PlaygroundProps
     { label: 'delta seconds', value: (stats.deltaMS / 1000).toFixed(4) },
     { label: 'elapsed', value: `${(stats.elapsed / 1000).toFixed(2)} s` },
     { label: 'x', value: stats.x.toFixed(1) },
-    { label: 'velocity', value: lessonId >= '1.4' ? '180 px/s' : '5 px/frame' },
+    { label: 'velocity', value: lessonId >= '1.4' ? `${stats.velocity.toFixed(1)} px/s` : '5 px/frame' },
   ];
 
   return (
